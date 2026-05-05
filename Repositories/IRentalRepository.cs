@@ -10,6 +10,8 @@ public interface IRentalRepository
 
     // CREATE 
     Task CreateRentalAsync(int customerId, CreateRentalRequestDTO request);
+    //ADD
+    Task AddCustomerAsync(CustomerDTO customer);
 
     // UPDATE
     Task UpdateRentalAsync(int customerId, int rentalId, CreateRentalRequestDTO request);

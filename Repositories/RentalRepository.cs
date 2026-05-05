@@ -97,6 +97,19 @@ public class RentalRepository : IRentalRepository
 
         }
     }
+    public async Task AddCustomerAsync(CustomerDTO customer)
+    {
+        await using var connection = new SqlConnection(_connectionString);
+        await connection.OpenAsync();
+
+        await using var command = new SqlCommand(
+            "INSERT INTO ... VALUES ... ",
+            connection);
+        command.Parameters.AddWithValue("@firstName", customer.FirstName);
+        command.Parameters.AddWithValue("@lastName", customer.LastName);
+
+        await command.ExecuteNonQueryAsync();
+    }
 
     public async Task UpdateRentalAsync(int customerId, int rentalId, CreateRentalRequestDTO request)
     {

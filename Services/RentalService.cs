@@ -24,6 +24,10 @@ public class RentalService : IRentalService
     {
         await _repository.CreateRentalAsync(customerId, request);
     }
+    public Task AddCustomerAsync(CustomerDTO customer)
+    {
+        return _repository.AddCustomerAsync(customer);
+    }
 
     public async Task UpdateRentalAsync(int customerId, int rentalId, CreateRentalRequestDTO request)
     {

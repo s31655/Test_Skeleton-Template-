@@ -18,7 +18,7 @@ public class CustomersController : ControllerBase
     [HttpGet("{id}/rentals")]
     public async Task<IActionResult> GetCustomerRentals(int id)
     {
-        var result = await _service.GetCustomerRentalsAsync(id);
+        var result = await _service.GetCustomerRentalsAsync(id);    
         if (result == null) return NotFound();
         return Ok(result);
     }
@@ -38,6 +38,13 @@ public class CustomersController : ControllerBase
     {
         await _service.CreateRentalAsync(id, request);
         return Created("", null); 
+    }
+
+    [HttpPost]
+    public async Task<IActionResult> AddCustomer([FromBody] CustomerDto customer)
+    {
+        await _rentalService.AddCustomerAsync(customer);
+        return Ok();
     }
 
     // PUT 
