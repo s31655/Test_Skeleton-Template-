@@ -1,7 +1,8 @@
-﻿using Test_Example.DTOs;
-using Test_Example.Exception;
-using Microsoft.Data.SqlClient;
+﻿using Microsoft.Data.SqlClient;
 using Microsoft.Extensions.Primitives;
+using Test_Example.DTOs;
+using Test_Example.Exception;
+using static System.Net.WebRequestMethods;
 
 public class RentalRepository : IRentalRepository
 {
@@ -33,6 +34,14 @@ public class RentalRepository : IRentalRepository
         firstName = reader.getString(0);
         lastName = reader.getString(1);
 
+        var rentalsById = new Dictionary<int, RentalResponse>();
+        //same method, .,,.
+        //SELECT  ... FROM x JOIN y  ON y... = x... WHERE r.customer_id = @customerId ORDER BY ...
+        while (await reader.ReadAsync())
+        {
+            var rentalId = reader.GetInt32(0);
+            //...
+        }
         return new CustomerRentalsResponseDTO
         {
             //...
